@@ -1,0 +1,53 @@
+---
+title: "Audio Transcriber"
+subtitle: "Chrome extension · AI agent"
+date: "2026-05-13"
+---
+
+## The problem
+
+Whisper is the best open transcription model available, but its output is noisy: it loops on repeated audio, hallucinates "Thank you for watching" on silent gaps, and mishears domain-specific words. Most tools that wrap Whisper do one of two things: ship the raw output, or do a single LLM cleanup pass that mostly hides loops while introducing fresh errors. Neither is good enough to send to a friend.
+
+I wanted a transcript I'd actually use — for an Instagram reel, a podcast clip, a tab full of YouTube background. Pasted into a doc, no further editing.
+
+## The solution
+
+A Chrome MV3 extension that captures any tab's audio via `chrome.tabCapture`, chunks it through **Groq's Whisper Large v3 Turbo** for transcription, then runs the result through a **multi-pass AI agent loop** built on **Claude Sonnet 4.6**.
+
+The agent is a critic → fixer → verifier cycle:
+
+1. **Critic** reads the Whisper output and returns a structured JSON list of issues — loops, hallucinations, suspected mishearings, paragraph breaks.
+2. **Fixer** rewrites the transcript with those issues addressed, one targeted edit at a time.
+3. **Verifier** checks the fixed transcript against the issue list and reports whether each issue was actually fixed without introducing new errors.
+
+If the verifier flags regressions, the loop runs again. Two passes is usually enough.
+
+## Architecture
+
+```
+Chrome tab audio
+   ↓ chrome.tabCapture + getMediaStreamId
+Offscreen document (MV3 service-worker workaround)
+   ↓ MediaRecorder → chunked WebM
+Groq Whisper v3 (verbose_json, segment filtering)
+   ↓ raw transcript
+Anthropic Messages API (critic → fixer → verifier)
+   ↓ polished transcript
+Extension popup UI
+```
+
+Two surfaces share the same `shared/` library: a Chrome extension for tab capture, and a Vite + React web app for drag-and-drop audio files. The Anthropic call uses `anthropic-dangerous-direct-browser-access` for now — BYOK keeps the project free to run.
+
+## One engineering choice worth flagging
+
+**The MediaRecorder cycling bug.** WebM has its codec headers in the first chunk only, so if you stop and immediately restart `MediaRecorder` to chunk audio every 10s, the second chunk is unplayable. Most extensions solve this by writing a manual WebM encoder on top of the Web Audio API — a significant rewrite. I worked around it by deferring the next `start()` call to the next event-loop tick via `setTimeout(0)`, which lets the previous recorder fully release the codec context before the new one initializes. Fragile, but it holds across Chrome 122–133 in my testing.
+
+## What's next
+
+- Chrome Web Store publication so install counts become a real signal.
+- An optional managed-keys backend for users who don't want to hold a Groq + Anthropic key. Probably a Cloudflare Worker proxy with per-user quota.
+- Auto-stop when tab audio actually ends, instead of requiring manual Stop.
+
+## Status
+
+In active use, mostly for transcribing Instagram reels I want to read later. Six commits in three days as I hunt the last few real-usage bugs. Last shipped 2026-05-13.

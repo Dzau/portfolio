@@ -1,0 +1,48 @@
+---
+title: "UVA Dine"
+subtitle: "Nutrition recommender · in development"
+date: "2026-05-15"
+---
+
+## The problem
+
+UVA's dining halls serve roughly 17,000 students every day. The menus are posted publicly on CampusDish — a clunky, third-party software product that the dining service licenses — but using it is friction: you click into each location, expand each meal period, scan a wall of items, then squint at a small nutrition modal one item at a time. There's no way to ask "what's the highest-protein meal at Newcomb tonight?"
+
+I wanted that question answered in one tap.
+
+## The solution
+
+A single-page Next.js app where you pick a goal — *high protein*, *low cal*, *balanced*, *vegetarian*, or free-text — and a dining hall, and you get three ranked picks with one-sentence reasoning from a dietitian-styled Claude prompt.
+
+The data path is unsexy and important: every menu fetch goes through `app/api/menu/route.ts` on the Next.js server. The browser never talks to CampusDish or Anthropic directly — both keys and the third-party fragility stay on the server.
+
+## Architecture
+
+```
+Browser
+  ↓ POST /api/recommend { goal, location }
+Next.js Route Handler (Edge runtime)
+  ↓ fetch from /api/menu (6h Data Cache)
+CampusDish internal JSON endpoint
+  ↓ today's menu, all locations
+Anthropic Claude Haiku 4.5
+  ↓ ranked picks + 1-sentence rationale per pick
+React Server Component renders
+```
+
+CampusDish doesn't publish an official API. I reverse-engineered the JSON endpoint their own site uses by reading DevTools' Network tab, then wrote a thin typed wrapper in `lib/campusdish.ts`. The endpoint is rate-cached on the Vercel edge for 6 hours per `(location, date)` — menus change at most once daily so this is generous, and it means lunch-rush traffic doesn't risk a 429.
+
+## One engineering choice worth flagging
+
+**Haiku, not Opus, for the dietitian call.** I tested both. Opus 4.7 returns better-justified picks, but Haiku 4.5 is 10× cheaper and 2× faster, and for "pick 3 high-protein items from this 40-item menu" the quality gap is small. I kept a "Smart mode" toggle in the UI that switches to Opus when a user wants it — useful for free-text goals like *"I'm cutting and have 600 cal left for dinner"* where the reasoning matters more.
+
+## What's next
+
+- Macro tracking across the day (eat your way to 150g protein).
+- Allergen filtering — CampusDish provides the data per item; I just need to plumb it through.
+- A meal-plan optimizer that finds the *combination* of items hitting your goal, not just individual items.
+- Push notifications when your favorite station is serving.
+
+## Status
+
+In development, targeting an early-fall 2026 launch ahead of the academic year. Built on a long evening's reverse-engineering — first real users will be friends on the meal plan.
