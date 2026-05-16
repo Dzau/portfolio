@@ -36,14 +36,6 @@ export function Footer() {
               LinkedIn <span className="text-text-faint">↗</span>
             </a>
             <a
-              href={site.x}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text hover:text-accent transition-colors"
-            >
-              X <span className="text-text-faint">↗</span>
-            </a>
-            <a
               href={site.resume}
               className="text-text hover:text-accent transition-colors"
             >

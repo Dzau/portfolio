@@ -59,7 +59,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Drew Zauel",
     description: "Building software at the intersection of data and design.",
-    creator: "@drewzauel",
   },
   robots: {
     index: true,

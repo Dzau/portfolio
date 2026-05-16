@@ -106,14 +106,6 @@ export function CommandPalette() {
         icon: Link2,
       },
       {
-        id: "c-x",
-        label: "X (Twitter)",
-        href: site.x,
-        external: true,
-        group: "Contact",
-        icon: Link2,
-      },
-      {
         id: "c-resume",
         label: "Download résumé",
         hint: "PDF",
