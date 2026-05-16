@@ -47,14 +47,11 @@ export const aboutDataScience: AboutCopy = {
   eyebrow: "First-year · UVA Data Science",
   paragraphs: [
     {
-      body: "I'm a first-year at the University of Virginia studying Data Science. I build and ship deployed AI and data products — not notebooks. Right now that's an AI dining-hall recommender for ~17,000 UVA students built on a reverse-engineered CampusDish feed, {0}, a vision-model climbing coach that scores technique from browser-extracted video frames, and {1}, a Chrome extension that runs Whisper output through a multi-pass Claude critic loop. Each one is a working pipeline with a user-facing front end, dated and online.",
-      links: [
-        { text: "UVA Dine", href: "/projects/uva-dine" },
-        { text: "Audio Transcriber", href: "/projects/audio-transcriber" },
-      ],
+      body: "I'm a first-year at the University of Virginia studying Data Science, holding a 4.0. I build and ship deployed AI and data products — not notebooks. In summer 2024 I was the AI Integration Intern at the U.S. Small Business Administration, where I authored a 40-page AI-integration proposal for fraud detection spanning 6 federal agencies and led the agency's first AI-integration initiative — projected to cut manual review time ~35% and lift document-processing throughput ~50% across 3 workflows, with the framework adopted by SBA's Office of Capital Access. Since then I built {0}, a full-stack civic-tech platform on React, Supabase, PostGIS, and Leaflet that auto-attaches EPA AirNow AQI and OpenWeatherMap wind data to citizen reports; it's deployed live, equips a 41-organization coalition for Virginia SCC filings and zoning proceedings, and I presented it at the UVA Global Futures Symposium.",
+      links: [{ text: "DataWatch VA", href: "#work" }],
     },
     {
-      body: "Before college I built models that did real work. {0}, shipped May 2025, is an automated long-term trading system — an LSTM that fuses technical signals with news-sentiment NLP to trade on a multi-month horizon. As president of the TJHSST {1} team I ran us to 10th place at the international tournament in 2024, and my team won Best Web Hack at HackTJ 2024 with {2}. The throughline hasn't changed: model the problem, ship the thing, watch how people use it, and be able to explain exactly why it works.",
+      body: "The modeling work has measured results. CruxCoach is an AI climbing-analysis app whose pipeline runs MediaPipe pose estimation, tracking 33 skeletal landmarks per frame, against a training engine grounded in published climbing research from Eva Lopez, Lattice Training, and Anderson & Anderson. {0}, shipped May 2025, is a PyTorch LSTM that fuses MACD, RSI, OBV, and SMA with news-sentiment NLP over a scraper that has analyzed 4M+ financial articles — 62% directional accuracy in backtesting and 4% profit in its first week of live paper trading. On UVA's MARS team I was the computer engineer for the 2025 NASA Lunabotics Challenge, where we placed 5th of 35 universities. As president of the TJHSST {1} club I led the team to 4th at the GCER international competition in 2024, and my team won Best Web Hack at HackTJ 2024 with {2}. The throughline hasn't changed: model the problem, ship the thing, watch how people use it, and be able to explain exactly why it works.",
       links: [
         { text: "WeTrade", href: "#work" },
         { text: "Botball", href: "#selected" },
@@ -64,10 +61,10 @@ export const aboutDataScience: AboutCopy = {
   ],
   stats: [
     { label: "Now", value: "First-year · UVA Data Science" },
-    { label: "Focus", value: "Deployed AI / data products" },
+    { label: "Focus", value: "Applied ML / data products, deployed" },
     {
-      label: "Track record",
-      value: "HackTJ '24 Best Web Hack · Botball 10th intl",
+      label: "Experience",
+      value: "AI Integration Intern, U.S. SBA",
     },
     { label: "Looking for", value: "Data Science internships, 2026" },
   ],
@@ -79,31 +76,27 @@ export const aboutDataScience: AboutCopy = {
 // line in components/About.tsx.
 
 export const aboutSweInternship: AboutCopy = {
-  eyebrow: "First-year · UVA Computer Science & Data Science",
+  eyebrow: "First-year · UVA Data Science",
   paragraphs: [
     {
-      body: "I'm a first-year at the University of Virginia. I ship full-stack products with real users and care about the engineering underneath. {0} is an AI dining-hall recommender on a reverse-engineered CampusDish JSON feed, server-rate-cached so menus survive the lunch rush; {1} extracts video frames in the browser and sends only four stills to a vision model, so there's no server-side video pipeline; {2} is an MV3 Chrome extension that orchestrates a critic → fixer → verifier loop over Whisper output. Next.js, TypeScript, and Python, each one dated and deployed.",
-      links: [
-        { text: "UVA Dine", href: "/projects/uva-dine" },
-        { text: "CruxCoach", href: "#work" },
-        { text: "Audio Transcriber", href: "/projects/audio-transcriber" },
-      ],
+      body: "I'm a first-year at the University of Virginia studying Data Science, holding a 4.0. I ship full-stack products with real users and care about the systems underneath. {0} is a civic-tech platform I built end to end on React, Supabase, PostGIS, and Leaflet: it ingests citizen reports and auto-attaches EPA AirNow AQI and OpenWeatherMap wind data on submission, runs spatial queries in Postgres, and is deployed live serving a 41-organization coalition for Virginia SCC filings and zoning proceedings — I presented it at the UVA Global Futures Symposium. In summer 2024, as the AI Integration Intern at the U.S. Small Business Administration, I authored a 40-page AI-integration proposal for fraud detection across 6 federal agencies and led the agency's first AI-integration initiative; it's projected to cut manual review time ~35% and lift document-processing throughput ~50% across 3 workflows, and the framework was adopted by SBA's Office of Capital Access.",
+      links: [{ text: "DataWatch VA", href: "#work" }],
     },
     {
-      body: "I've been shipping for years. {0}, from May 2025, is an automated trading system built around an LSTM that combines technical analysis with news-sentiment NLP. I ran the TJHSST {1} team to 10th place at the international tournament in 2024, and my team took Best Web Hack at HackTJ 2024 with {2}, built in 24 hours. The throughline: pick a real problem, design the system, ship it, and iterate on how people actually use it — not class projects, not clones.",
+      body: "The build loops are agentic and the engineering shows. CruxCoach runs a MediaPipe pose-estimation pipeline that tracks 33 skeletal landmarks per frame and scores technique against a training engine grounded in published climbing research. {0}, shipped May 2025, is a PyTorch LSTM fusing MACD, RSI, OBV, and SMA with news-sentiment NLP, fed by a scraper that has analyzed 4M+ financial articles — 62% directional accuracy in backtesting and 4% profit in its first week of live paper trading. On UVA's MARS team I was the computer engineer for the 2025 NASA Lunabotics Challenge, where we placed 5th of 35 universities. As president of the TJHSST {1} club I led the team to 4th at the GCER international competition in 2024, and my team took Best Web Hack at HackTJ 2024 with {2}, built in 24 hours. Stack: React, Next.js, Node, TypeScript, Go, C++, Supabase, Docker, AWS. The throughline: pick a real problem, design the system, ship it, and iterate on how people actually use it — not class projects, not clones.",
       links: [
-        { text: "WeTrade", href: "/projects/wetrade" },
+        { text: "WeTrade", href: "#work" },
         { text: "Botball", href: "#selected" },
         { text: "WeCode", href: "#selected" },
       ],
     },
   ],
   stats: [
-    { label: "Now", value: "First-year · UVA CS & Data Science" },
+    { label: "Now", value: "First-year · UVA Data Science" },
     { label: "Focus", value: "Full-stack products, shipped" },
     {
-      label: "Track record",
-      value: "HackTJ '24 Best Web Hack · Botball 10th intl",
+      label: "Experience",
+      value: "AI Integration Intern, U.S. SBA",
     },
     { label: "Looking for", value: "SWE internships, 2026" },
   ],

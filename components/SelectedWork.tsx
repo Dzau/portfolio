@@ -2,8 +2,22 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getSelected } from "@/lib/projects";
 
+// Curated read order: top professional credential first, then the
+// deployed flagship, competitive robotics, hackathon win, leadership.
+const ORDER = [
+  "sba-ai-internship",
+  "datawatch-va",
+  "nasa-lunabotics",
+  "wecode",
+  "botball",
+];
+
 export function SelectedWork() {
-  const items = getSelected();
+  const items = [...getSelected()].sort(
+    (a, b) =>
+      (ORDER.indexOf(a.slug) === -1 ? 99 : ORDER.indexOf(a.slug)) -
+      (ORDER.indexOf(b.slug) === -1 ? 99 : ORDER.indexOf(b.slug)),
+  );
   return (
     <section
       id="selected"
@@ -12,10 +26,10 @@ export function SelectedWork() {
       <div className="max-w-[1200px] mx-auto">
         <header className="mb-10">
           <h2 className="font-serif text-3xl sm:text-4xl text-text">
-            Selected work
+            Selected work &amp; experience
           </h2>
           <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-text-faint mt-3">
-            Earlier projects, competition wins, leadership
+            Internships, deployed projects, competition, leadership
           </p>
         </header>
 
