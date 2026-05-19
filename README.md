@@ -1,4 +1,6 @@
-# drewzauel.com
+# Drew Zauel — Portfolio
+
+Live: <https://zauel-portfolio.netlify.app>
 
 Personal portfolio. Single-page, dark-mode, design-forward. Built to read fast
 for SWE recruiters, YC partners, and DS hiring managers — products with traction

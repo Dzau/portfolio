@@ -21,7 +21,7 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const siteUrl = "https://drewzauel.com";
+const siteUrl = "https://zauel-portfolio.netlify.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

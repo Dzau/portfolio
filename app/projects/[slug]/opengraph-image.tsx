@@ -83,7 +83,7 @@ export default async function OG(props: { params: Promise<{ slug: string }> }) {
           fontFamily: "monospace",
         }}
       >
-        drewzauel.com/projects/{slug}
+        zauel-portfolio.netlify.app/projects/{slug}
       </div>
     </div>,
     { ...size },

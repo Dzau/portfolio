@@ -1,6 +1,6 @@
 # Portfolio Writing & Voice Guide
 
-The reusable voice spec for **every word** on drewzauel.com — hero, About,
+The reusable voice spec for **every word** on zauel-portfolio.netlify.app — hero, About,
 project tiles, case studies, status notes, footer. If you're writing or
 editing copy on this site, follow this. It exists so the site keeps reading
 like one sharp human across every page, and so the About section can be

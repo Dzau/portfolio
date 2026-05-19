@@ -66,7 +66,7 @@ export default function OG() {
           fontFamily: "monospace",
         }}
       >
-        <span>drewzauel.com</span>
+        <span>zauel-portfolio.netlify.app</span>
         <span style={{ color: "#c2410c" }}>
           ████ Last updated {site.lastUpdated}
         </span>
