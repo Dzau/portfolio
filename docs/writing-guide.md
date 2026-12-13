@@ -6,9 +6,17 @@ editing copy on this site, follow this. It exists so the site keeps reading
 like one sharp human across every page, and so the About section can be
 retargeted per audience without losing the voice.
 
-Source of truth for facts: `lib/about.ts`, `lib/projects.ts`, `lib/site.ts`.
-Never invent biographical or traction facts. If a number isn't real, don't
-write it.
+Source of truth for facts: Drew's facts sheet and story bank (kept with his
+internship materials, not in this repo). `lib/about.ts`, `lib/projects.ts` and
+`lib/site.ts` must match them. Never invent biographical or traction facts,
+never use an item marked [CONFIRM], and never bring back the cut figures
+(SBA ~50% throughput, WeTrade 92% / 6% / 4%). If a number isn't on the facts
+sheet, don't write it.
+
+> **Note (2026-12-13):** the examples in sections 2–7 predate the December
+> facts pass. They quote claims that are no longer on the site ("first-year",
+> "Botball 10th", UVA Dine's "~17,000 students", 2026 internship targets).
+> Use them for voice and structure only, never for facts.
 
 ---
 
@@ -44,9 +52,9 @@ not chronological. Confident because it's specific, not because it's loud.
   paragraph, no "outside code" stat. Climbing may appear *only* as the reason
   CruxCoach exists (on the CruxCoach case study), never as an About personal
   beat.
-- **Honesty over inflation.** Drew is a first-year at UVA. That's the
-  strength — a first-year shipping this much is the story. Never round up to
-  "second-year," never invent a city, class year, or user numbers.
+- **Honesty over inflation.** Drew is in the UVA B.S. Data Science program
+  (Aug 2025 – May 2029 expected). State the degree and graduation year as the
+  facts sheet does; never invent a city, class standing, GPA, or user numbers.
 
 ### Banned words
 

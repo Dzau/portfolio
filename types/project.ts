@@ -21,9 +21,11 @@ export type Project = {
   oneLine: string;
   notable?: string;
   tags: string[];
-  status: ProjectStatus;
+  /** Omit when the facts sheet gives no status: nothing is rendered. */
+  status?: ProjectStatus;
   statusNote?: string;
-  date: string;
+  /** Human-readable date label, e.g. "Jun – Aug 2024". Omit when unknown. */
+  date?: string;
   tier: ProjectTier;
   featured?: "large" | "standard";
   links: ProjectLink[];

@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { getSelected } from "@/lib/projects";
+import { getArchive, getSelected } from "@/lib/projects";
 
-// Curated read order: top professional credential first, then the
-// deployed flagship, competitive robotics, hackathon win, leadership.
+// Curated read order: current roles first, then the internship, then
+// pro-bono work, then high-school leadership and the hackathon win.
 const ORDER = [
+  "research-assistant",
+  "ds-ambassador",
   "sba-ai-internship",
-  "datawatch-va",
-  "nasa-lunabotics",
-  "wecode",
+  "dssd",
   "botball",
+  "wecode",
 ];
 
 export function SelectedWork() {
@@ -18,6 +19,7 @@ export function SelectedWork() {
       (ORDER.indexOf(a.slug) === -1 ? 99 : ORDER.indexOf(a.slug)) -
       (ORDER.indexOf(b.slug) === -1 ? 99 : ORDER.indexOf(b.slug)),
   );
+  const hasArchive = getArchive().length > 0;
   return (
     <section
       id="selected"
@@ -29,7 +31,7 @@ export function SelectedWork() {
             Selected work &amp; experience
           </h2>
           <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-text-faint mt-3">
-            Internships, deployed projects, competition, leadership
+            Research, internships, pro-bono work, competition
           </p>
         </header>
 
@@ -56,8 +58,15 @@ export function SelectedWork() {
             return (
               <li key={p.slug}>
                 <Wrapper>
-                  <div className="font-serif text-xl sm:text-2xl text-text">
-                    {p.title}
+                  <div>
+                    <div className="font-serif text-xl sm:text-2xl text-text">
+                      {p.title}
+                    </div>
+                    {p.subtitle && (
+                      <div className="font-mono text-[11px] tracking-[0.06em] uppercase text-text-faint mt-1.5">
+                        {p.subtitle}
+                      </div>
+                    )}
                   </div>
                   <div className="col-start-1 sm:col-start-2 text-text-dim text-sm sm:text-base leading-snug max-w-[60ch]">
                     {p.oneLine}
@@ -68,9 +77,11 @@ export function SelectedWork() {
                     )}
                   </div>
                   <div className="row-start-1 col-start-2 sm:row-auto sm:col-auto self-start flex items-center gap-3 text-text-faint">
-                    <span className="font-mono text-[11px] tracking-[0.06em] uppercase hidden sm:inline">
-                      {p.date}
-                    </span>
+                    {p.date && (
+                      <span className="font-mono text-[11px] tracking-[0.06em] uppercase hidden sm:inline whitespace-nowrap">
+                        {p.date}
+                      </span>
+                    )}
                     {link && (
                       <ArrowUpRight
                         size={18}
@@ -85,13 +96,15 @@ export function SelectedWork() {
           })}
         </ul>
 
-        <p className="mt-8 font-mono text-[11px] text-text-faint">
-          See more in the{" "}
-          <Link href="/archive" className="underline hover:text-accent">
-            archive
-          </Link>
-          .
-        </p>
+        {hasArchive && (
+          <p className="mt-8 font-mono text-[11px] text-text-faint">
+            See more in the{" "}
+            <Link href="/archive" className="underline hover:text-accent">
+              archive
+            </Link>
+            .
+          </p>
+        )}
       </div>
     </section>
   );

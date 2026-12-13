@@ -34,7 +34,13 @@ export default function ArchivePage() {
             ones that find users get promoted.
           </p>
 
-          <ul className="mt-14 divide-y divide-border border-y border-border">
+          {items.length === 0 && (
+            <p className="mt-14 font-mono text-[11px] text-text-faint">
+              Nothing in the archive right now.
+            </p>
+          )}
+
+          <ul className="mt-14 divide-y divide-border border-y border-border empty:hidden">
             {items.map((p) => {
               const gh = p.links.find((l) => l.kind === "github")?.href;
               return (

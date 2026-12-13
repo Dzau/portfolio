@@ -16,11 +16,7 @@ export function Hero() {
         </h1>
 
         <p className="font-sans text-lg sm:text-xl text-text-dim mt-8 max-w-[52ch] leading-relaxed">
-          {site.subline}{" "}
-          <span className="text-text-dim">
-            I&apos;m focused on tools that get real use — not class projects,
-            not clones.
-          </span>
+          {site.subline}
         </p>
 
         <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs text-text-faint">

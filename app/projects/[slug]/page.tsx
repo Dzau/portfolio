@@ -4,6 +4,9 @@ import { CaseStudyHeader } from "@/components/CaseStudyHeader";
 import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { getCaseStudies, getProject } from "@/lib/projects";
+import { caseStudies } from "@/content/projects";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getCaseStudies().map((p) => ({ slug: p.slug }));
@@ -34,13 +37,9 @@ export default async function ProjectPage(props: {
     notFound();
   }
 
-  let MDXContent: React.ComponentType;
-  try {
-    const mod = await import(`@/content/projects/${slug}.mdx`);
-    MDXContent = mod.default;
-  } catch {
-    notFound();
-  }
+  const load = caseStudies[slug];
+  if (!load) notFound();
+  const { default: MDXContent } = await load();
 
   return (
     <>

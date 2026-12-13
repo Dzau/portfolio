@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s — Drew Zauel",
   },
   description:
-    "Drew Zauel builds AI products with real users in mind. UVA Data Science. Currently shipping CruxCoach, a UVA dining-hall recommender, and an audio transcription Chrome extension.",
+    "Drew Zauel studies Data Science at UVA (B.S. 2029). Research assistant in UVA Global Studies; built DataWatch VA, a citizen-science platform serving a 41-organization coalition.",
   keywords: [
     "Drew Zauel",
     "portfolio",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "software engineer",
     "AI",
     "Next.js",
-    "Cyberpunk Amber Waves",
+    "DataWatch VA",
     "CruxCoach",
   ],
   authors: [{ name: "Drew Zauel" }],
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title:
       "Drew Zauel — Building software at the intersection of data and design",
     description:
-      "AI products with real users in mind. UVA Data Science. Shipping CruxCoach, a UVA dining-hall recommender, and an audio transcription Chrome extension.",
+      "UVA Data Science (B.S. 2029). Research assistant in UVA Global Studies; built DataWatch VA, a citizen-science platform serving a 41-organization coalition.",
   },
   twitter: {
     card: "summary_large_image",

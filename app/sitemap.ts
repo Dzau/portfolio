@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getCaseStudies } from "@/lib/projects";
+import { getArchive, getCaseStudies } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -18,12 +18,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    {
-      url: `${site.url}/archive`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
+    ...(getArchive().length > 0
+      ? [
+          {
+            url: `${site.url}/archive`,
+            lastModified: now,
+            changeFrequency: "monthly" as const,
+            priority: 0.4,
+          },
+        ]
+      : []),
     ...caseStudies,
   ];
 }

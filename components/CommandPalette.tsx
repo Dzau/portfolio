@@ -13,7 +13,7 @@ import {
   Search,
   User,
 } from "lucide-react";
-import { projects } from "@/lib/projects";
+import { getArchive, getProjectHref, projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 type Item = {
@@ -22,7 +22,7 @@ type Item = {
   hint?: string;
   href: string;
   external?: boolean;
-  group: "Navigation" | "Projects" | "Contact" | "Easter eggs";
+  group: "Navigation" | "Projects" | "Contact";
   icon: React.ComponentType<{ size?: number; strokeWidth?: number }>;
 };
 
@@ -34,21 +34,22 @@ export function CommandPalette() {
   const router = useRouter();
 
   const items: Item[] = useMemo(() => {
-    const projectItems: Item[] = projects.map((p) => ({
-      id: `p-${p.slug}`,
-      label: p.title,
-      hint: p.subtitle ?? p.oneLine.slice(0, 60),
-      href: p.hasCaseStudy
-        ? `/projects/${p.slug}`
-        : (p.links.find((l) => l.kind === "live")?.href ??
-          p.links.find((l) => l.kind === "github")?.href ??
-          "/"),
-      external: !p.hasCaseStudy,
-      group: "Projects",
-      icon: Briefcase,
-    }));
+    // Projects with no public link jump to their section on the home page.
+    const projectItems: Item[] = projects.map((p) => {
+      const href = getProjectHref(p);
+      return {
+        id: `p-${p.slug}`,
+        label: p.title,
+        hint: p.subtitle ?? p.oneLine.slice(0, 60),
+        href: href ?? (p.tier === "featured" ? "/#work" : "/#selected"),
+        external: !!href && !href.startsWith("/"),
+        group: "Projects",
+        icon: Briefcase,
+      };
+    });
+    const hasArchive = getArchive().length > 0;
 
-    return [
+    const all: (Item | false)[] = [
       {
         id: "nav-home",
         label: "Home",
@@ -70,7 +71,7 @@ export function CommandPalette() {
         group: "Navigation",
         icon: User,
       },
-      {
+      hasArchive && {
         id: "nav-archive",
         label: "Archive",
         hint: "Older + side experiments",
@@ -91,7 +92,7 @@ export function CommandPalette() {
       {
         id: "c-github",
         label: "GitHub",
-        hint: "@drewzauel",
+        hint: "@Dzau",
         href: site.github,
         external: true,
         group: "Contact",
@@ -105,7 +106,7 @@ export function CommandPalette() {
         group: "Contact",
         icon: Link2,
       },
-      {
+      !!site.resume && {
         id: "c-resume",
         label: "Download résumé",
         hint: "PDF",
@@ -114,15 +115,8 @@ export function CommandPalette() {
         group: "Contact",
         icon: FileText,
       },
-      {
-        id: "e-play",
-        label: "Play Cyberpunk: Amber Waves",
-        hint: "Easter egg",
-        href: "/projects/amber-waves",
-        group: "Easter eggs",
-        icon: Briefcase,
-      },
     ];
+    return all.filter((i): i is Item => !!i);
   }, []);
 
   const filtered = useMemo(() => {

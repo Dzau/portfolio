@@ -14,7 +14,7 @@ export function BentoGrid() {
             Featured work
           </h2>
           <p className="font-mono text-[11px] tracking-[0.08em] uppercase text-text-faint">
-            5 of {featured.length + 3} projects
+            {featured.length} projects
           </p>
         </header>
 

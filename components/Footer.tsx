@@ -35,12 +35,14 @@ export function Footer() {
             >
               LinkedIn <span className="text-text-faint">↗</span>
             </a>
-            <a
-              href={site.resume}
-              className="text-text hover:text-accent transition-colors"
-            >
-              Resume <span className="text-text-faint">PDF</span>
-            </a>
+            {site.resume && (
+              <a
+                href={site.resume}
+                className="text-text hover:text-accent transition-colors"
+              >
+                Resume <span className="text-text-faint">PDF</span>
+              </a>
+            )}
           </nav>
         </div>
 

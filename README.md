@@ -1,6 +1,8 @@
 # Drew Zauel — Portfolio
 
-Live: <https://zauel-portfolio.netlify.app>
+Target URL: <https://zauel-portfolio.netlify.app> (the URL on Drew's resume).
+As of 2026-12-13 that Netlify site still serves the old Hugo site built from
+`Dzau/my-portfolio`, not this repo. See "Deploy" below.
 
 Personal portfolio. Single-page, dark-mode, design-forward. Built to read fast
 for SWE recruiters, YC partners, and DS hiring managers — products with traction
@@ -14,7 +16,7 @@ first, stack second.
 - **MDX** for project case studies
 - **Motion** for component animation
 - **Instrument Serif / Geist / Geist Mono** via `next/font`
-- Deploy: **Vercel**
+- Deploy: **Netlify** (`netlify.toml`)
 
 ## Develop
 
@@ -47,7 +49,11 @@ lib/site.ts                 Name, links, hero copy, timestamp
 - **About prose:** `components/About.tsx`.
 - **Case studies:** `content/projects/<slug>.mdx`; set `hasCaseStudy: true` in
   `lib/projects.ts` to wire the card to a deep-dive page.
-- **Résumé:** drop a real `public/resume.pdf`.
+- **Résumé:** off by default (`site.resume = null`). The resumes include a
+  phone number, so only turn it on with Drew's OK: add `public/resume.pdf` and
+  set `resume: "/resume.pdf"` in `lib/site.ts`.
+- **Facts:** every claim must come from Drew's facts sheet / story bank.
+  Nothing marked [CONFIRM] there goes on the site.
 
 ## Signature interaction
 
@@ -56,9 +62,12 @@ any project, page, or link.
 
 ## Deploy
 
-```bash
-vercel link
-vercel --prod
-```
+Netlify builds this repo with `netlify.toml` (`pnpm build`, publish `.next`,
+Node 22, pnpm 11). Nothing builds it automatically yet: the repo has no
+deploy hooks, and no host has posted a deployment or commit status to it.
 
-Add the custom domain in Vercel project settings.
+To put this site on `zauel-portfolio.netlify.app` (dashboard steps, done by
+Drew): open that site in Netlify → Site configuration → Build & deploy →
+Continuous deployment → Manage repository → link `Dzau/portfolio`, production
+branch `main`. From then on, every push to `main` publishes, so do content work
+on a branch and merge when it is approved.
