@@ -2,7 +2,7 @@
 
 ## TL;DR
 - **For Drew's specific stack of audiences (SWE intern + YC/startup + Data Science + UVA DS admissions), the highest-ROI portfolio in 2026 is a single-page, design-forward, dark-mode-default Next.js site that leads with shipped products and real-user numbers, not class projects or skill bars.** It should look hand-crafted (closer to rauno.me / paco.me than to a Brittany Chiang clone) while keeping a Wikipedia-grade information hierarchy underneath.
-- **Curate 4–5 projects (not all 8), framed as products with traction.** The Chrome extension and the AI dining-hall recommender lead; the climbing-coach computer-vision project covers ML/DS depth; the LeetCode story-game is the personality / founder-voice anchor; the citizen-science data-center site is the ethics/scale credibility piece. Hide the family financial planner and quote-ranker on a "More" archive.
+- **Curate 4–5 projects, framed as products with traction.** The climbing-coach computer-vision project covers ML/DS depth; the citizen-science data-center site is the ethics/scale credibility piece.
 - **Tone: terse, first-person, present-tense, declarative — verbs of making, not adjectives of self-praise.** The line between "founder ambitions" and "LinkedIn cringe" is using concrete nouns (artifacts, users, numbers) and removing every word like "passionate," "leveraging," "results-driven," or "innovative" — words YC partners explicitly read as noise.
 
 ---
@@ -41,7 +41,7 @@ Garry Tan: the only mantra is *"Just make something people want."* He looks for 
 
 Concrete portfolio implications:
 - **Date every shipped artifact.** Caldwell's whole filter is velocity.
-- **Show user counts when they exist** — Chrome Web Store displays them publicly; embed that screenshot.
+- **Show user counts when they exist** — if a public listing displays them, embed that screenshot.
 - **Strip every marketing buzzword.** Words like "revolutionize, disrupt, synergy, leverage, world-class, cutting-edge" are explicitly flagged in YC-coaching content (Arc.dev) as application-killers. Paul Graham (via Harjeet Taggar): YC partners are "immune to marketing-speak; to them, it's just noise."
 
 ### 4. Data Science portfolios are converging with SWE portfolios — but the bar is "deployed app, not Jupyter notebook"
@@ -50,7 +50,7 @@ Cross-source consensus (Dataquest, KDnuggets, 365DataScience, Tredence, ProjectP
 - For 2026, *"storytelling is rising; companies want candidates who can explain insights clearly, not just run analysis"* and *"data readiness is critical: expect to work with SQL and cloud data warehouses like BigQuery or Snowflake."* (Andres Vourakis, Data Science Collective, Sep 2025).
 - The signature DS portfolio project in 2025–26 is a deployed model with a UI, business-framed (churn, recommendation, forecast) — not "I ran sklearn on Titanic."
 
-For Drew, the **climbing-coach computer-vision project is the DS portfolio anchor** — it's a deployed ML app with a UI, exactly what hiring managers want. The dining-hall recommender (recommendation system + retrieval) is the second DS-credibility project. Both also serve the UVA DS school admissions secondarily.
+For Drew, the **climbing-coach computer-vision project is the DS portfolio anchor** — it's a deployed ML app with a UI, exactly what hiring managers want. It also serves the UVA DS school admissions secondarily.
 
 ### 5. The "design-forward" trend in 2026 is "tactile brutalism + editorial serif + monospaced detail" — NOT WebGL maximalism
 Triangulating the 2026 trend reports (Line25, Fireart, Creative Bloq, Designmonks, Jukebox, Northwoods):
@@ -77,9 +77,7 @@ Lucas Luz (Type of Feeling, in Creative Bloq, Oct 2025): *"Serif typefaces are m
 ### 6. The signal that beats everything: shipped products with real users
 Cross-cutting finding across YC partner quotes, Comeau's hiring book, Selvaraj's DS hiring posts, and the design-engineer canon: **a side project with public users is a stronger signal than three class projects or a clever stack.** Tony Dinh's solo-built browser extension Black Magic (Twitter analytics) became the centerpiece of his indie-hacker credibility — per his own newsletter (news.tonydinh.com, May 2023): *"I decided to move forward with the acquisition offer from Hypefury for a total value of $128K."*
 
-For Drew specifically: **the Chrome extension that generates video transcripts for Instagram/TikTok is the single most leverage-able asset**, *if* it has public Chrome Web Store install/user counts. That's the screenshot to put on the page.
-
-There is no public, partner-stated DAU threshold for "real traction" on a student side project. The defensible practical bar: **publicly listed on the Chrome Web Store + visible user count + a growth or retention signal you can name in one sentence ("400 weekly active users after 6 weeks", "1,200 installs", etc.). Seibel's heuristic (100 active testers in 1 month = impressive; same number over 2 years = not impressive) is the closest published anchor.**
+There is no public, partner-stated DAU threshold for "real traction" on a student side project. The defensible practical bar: **publicly listed + visible user count + a growth or retention signal you can name in one sentence ("400 weekly active users after 6 weeks", "1,200 installs", etc.). Seibel's heuristic (100 active testers in 1 month = impressive; same number over 2 years = not impressive) is the closest published anchor.**
 
 ---
 
@@ -116,7 +114,7 @@ For Drew, this should be calibrated to his triple-audience: something like *"I b
 - **Color**: dark-mode-default. Near-black background (`#0a0a0a` or warmer like `#0f0d0c`), warm off-white text (`#f5f1e8`), one accent (suggested: a deliberate non-tech color — terracotta `#c2410c`, deep teal, or chartreuse — *not* the indigo/violet/blue spectrum that signals "default Tailwind portfolio")
 - **Typography**: display serif (e.g., **Editorial New**, **Tiempos Headline**, **Instrument Serif**, or **GT Alpina**) for the hero + project titles; clean sans (Inter, Geist) for body; **JetBrains Mono / Geist Mono** for code, captions, dates. The serif/mono pairing is the 2026 design-eng tell.
 - **Motion**: subtle and purposeful only. Hover-rich; page transitions via the **View Transitions API**; scroll-triggered fade-ins via Motion (formerly Framer Motion) or CSS scroll-driven animations. NO cursor trails. NO loading splash screens unless content is genuinely heavy.
-- **Hero treatment**: a piece of visual evidence — could be a single bento-grid screenshot collage of his actual products (Chrome extension popup screenshot + dining-hall app screen + climbing coach pose-estimation overlay), shown small but high-fidelity. This is what Rauno does. Avoid the generic gradient blob.
+- **Hero treatment**: a piece of visual evidence — could be a single bento-grid screenshot collage of his actual products (for example, the climbing coach pose-estimation overlay), shown small but high-fidelity. This is what Rauno does. Avoid the generic gradient blob.
 
 **What makes it feel "designed-by-someone-who-cares" vs. "Tailwind template"**:
 1. Custom font pairing (not just Inter everywhere)
@@ -153,27 +151,20 @@ For Drew, this should be calibrated to his triple-audience: something like *"I b
 
 **Domain**: `drewlastname.com` or `drewlastname.dev`. Lee Robinson's recent blog post notes potential issues with `.io` going forward — `.dev` is the modern signal.
 
-### Project selection: ranked recommendation for Drew's 8
+### Project selection: ranked recommendation for Drew's projects
 
-Top of page (curated 4):
-1. **Chrome extension (video transcripts for Instagram/TikTok)** — lead with this. It's the user-acquisition asset and the credibility signal for YC. If real install counts exist on the Chrome Web Store, screenshot them. Frame as: "a tool used by [N] people who need to ___."
-2. **UVA dining hall website with AI recommendations** — perfect intersection of (a) shipped product with a knowable user base (UVA students), (b) ML/recommendation system depth for DS audience, (c) on-campus traction story that maps to UVA DS admissions. If he can name the WAU among UVA students, do it.
-3. **Computer vision climbing coach** — the strongest DS/ML technical artifact. CV is harder than CRUD and reads as such. This is the "depth" piece. Show the pose-estimation overlay screenshot.
-4. **Story-game LeetCode trainer** — the personality and founder-voice anchor. Drew says it's his favorite — that energy will come through. Frame as: "I taught my friends LeetCode by writing a story-game because I think the existing tools are joyless." This is the project that signals he can be a *founder*, not just a contractor.
+Top of page:
+1. **Computer vision climbing coach** — the strongest DS/ML technical artifact. CV is harder than CRUD and reads as such. This is the "depth" piece. Show the pose-estimation overlay screenshot.
 
 Mid-tier (visible but secondary, included in bento or "Selected work" section):
-5. **Citizen science data-center environmental tracker** — strong for the "I care about the world" + global-studies-class credibility. Reads as breadth and ethics, which YC partners increasingly note as a signal post-2024. Frame it as a class project that became a real tool (if it did) — don't hide that it was for a class, but don't lead with it.
+2. **Citizen science data-center environmental tracker** — strong for the "I care about the world" + global-studies-class credibility. Reads as breadth and ethics, which YC partners increasingly note as a signal post-2024. Frame it as a class project that became a real tool (if it did) — don't hide that it was for a class, but don't lead with it.
 
 Archive / "More" section (link only, no tile):
-6. **Family financial planner with dad** — sweet story but reads as small in scope unless framed unusually. Mention in About ("I built ___ with my dad as a side project"); don't burn a project slot.
-7. **Quote-ranking social media site** — unless it has real users, demote. The premise overlaps with "Twitter clones in CS class" territory.
-8. **Portfolio itself** — list in an archive only if explicitly named (Chiang does this); otherwise let the meta-link in the footer ("Built with Next.js. View source on GitHub.") be the credit.
+3. **Portfolio itself** — list in an archive only if explicitly named (Chiang does this); otherwise let the meta-link in the footer ("Built with Next.js. View source on GitHub.") be the credit.
 
 **Rationale on curation**: cross-source consensus (Muzli, Comeau, Cofolios) is **4–6 projects, deeply documented, beats 8+ shallow tiles**. Quality > quantity. From Muzli: *"recruiters typically only check the top 2–3 projects before making a decision, so prioritize quality over quantity."*
 
 **On class projects**: don't hide them, but reframe them as products. The citizen-science site is "a class project that solved a real problem and is still online." That framing is fine. What's not fine: "this was for CS3140" with no narrative.
-
-**On the LeetCode story-game and audience overlap**: this is a *positive* for SWE-internship audiences — they all do LeetCode and will appreciate the meta-humor. It's a positive for YC because it shows product instinct (turning grind into game). It's neutral for DS hiring managers — won't help, won't hurt. Net: keep it prominent.
 
 ### Common mistakes that tank otherwise-good portfolios
 
@@ -213,24 +204,21 @@ GitHub link in footer (mandatory) and on each project card (if open-source). Pin
 - View Transitions API for nav
 
 **Stage 2 — Content (the hardest part, but the highest leverage):**
-- 4 lead projects in this order: Chrome extension → Dining hall AI → Climbing coach CV → LeetCode story-game
+- Lead project: Climbing coach CV
 - Each project: 80–150 word tile + dedicated `/projects/[slug]` MDX page with problem / solution / architecture / learnings
-- For Chrome extension: pull the Chrome Web Store install count screenshot. **This is the single most important asset on the site.**
-- For dining hall: pull a UVA student WAU/MAU number if available; even rough numbers are fine ("~200 students used this week"). If no number, frame by addressable user base ("Built for ~17,000 UVA students who currently ___")
 - About section: write in first person, present tense, declarative. Three paragraphs. End with one personal hook (climbing, music, whatever).
 - Hero copy: pick one of the templates ("I build ___" / "Building ___ at ___"). Eight words max.
 
 **Stage 3 — Polish (the differentiator):**
-- One signature interaction: pick ONE — could be a subtle hover micro-animation on project cards, a fun command palette (`⌘K`) showing his stack/contact, or a small playable easter egg from the LeetCode game embedded in the footer.
+- One signature interaction: pick ONE — could be a subtle hover micro-animation on project cards or a fun command palette (`⌘K`) showing his stack/contact.
 - A monospaced detail recurring (e.g., a timestamp badge "Last updated: 2026-05-15" in the footer, mono-font version tags)
-- Bento grid for projects with one larger "featured" card (Chrome extension or dining hall)
+- Bento grid for projects with one larger "featured" card
 - View source on GitHub link in the footer — yes, open-source the portfolio. It's a credibility signal and how the design-engineer canon discovers each other.
 
 **Thresholds that should change the plan:**
-- **If Drew's Chrome extension does not have public install numbers / a Web Store listing**: shipping that listing becomes the #1 priority *before* the portfolio launches. Without traction, that project is just "another class project" — with it, it's the centerpiece.
-- **If UVA DS school admissions decision arrives before launch**: the climbing-coach CV project and the dining hall AI project should both have full case-study pages with the technical architecture surfaced, because admissions readers will dig deeper than a recruiter.
+- **If UVA DS school admissions decision arrives before launch**: the climbing-coach CV project should have a full case-study page with the technical architecture surfaced, because admissions readers will dig deeper than a recruiter.
 - **If Drew is applying to YC's Spring/Fall internship cycle directly**: add an explicit "Currently building: [thing]" line in the hero, and link to a Twitter/X where he's posting build-in-public updates. YC partners weight live momentum heavily.
-- **If a project starts to break into real virality** (e.g., the Chrome extension crosses some installs): demote everything else and make that project the entire above-the-fold story. Traction outranks portfolio architecture.
+- **If a project starts to break into real virality**: demote everything else and make that project the entire above-the-fold story. Traction outranks portfolio architecture.
 
 ---
 
@@ -268,12 +256,10 @@ GitHub link in footer (mandatory) and on each project card (if open-source). Pin
 | Color palette / typography / animation trends | ✓ |
 | "Designed by someone who cares" vs. Tailwind template | ✓ |
 | Specific viral design-forward examples | ✓ |
-| 4. Project selection mapped to Drew's 8 | ✓ (ranked recommendation) |
+| 4. Project selection mapped to Drew's projects | ✓ (ranked recommendation) |
 | How many projects / curation | ✓ |
 | Class vs. independent vs. founder framing | ✓ |
 | DS portfolio differentiation from notebooks | ✓ |
-| LeetCode game audience-overlap analysis | ✓ |
-| Chrome extension framing | ✓ |
 | 5. Next.js vs Astro for portfolio | ✓ |
 | Tailwind / styling consensus | ✓ |
 | Animation libraries (Motion / GSAP / Lenis) | ✓ |

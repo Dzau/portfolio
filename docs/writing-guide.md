@@ -15,7 +15,7 @@ sheet, don't write it.
 
 > **Note (2026-12-13):** the examples in sections 2–7 predate the December
 > facts pass. They quote claims that are no longer on the site ("first-year",
-> "Botball 10th", UVA Dine's "~17,000 students", 2026 internship targets).
+> "Botball 10th", 2026 internship targets).
 > Use them for voice and structure only, never for facts.
 
 ---
@@ -41,9 +41,9 @@ not chronological. Confident because it's specific, not because it's loud.
   only for dated, finished things ("shipped May 2025," "ran the team to 10th").
 - **Declarative.** State what is. No hedging ("I try to," "I'm hoping to"),
   no hype ("game-changing," "next-level").
-- **Concrete nouns over adjectives.** "~17,000 UVA students," "an LSTM that
-  fuses technical signals with news-sentiment NLP," "10th at the international
-  tournament in 2024" — not "impactful," "robust," "scalable," "powerful."
+- **Concrete nouns over adjectives.** "An LSTM that fuses technical signals
+  with news-sentiment NLP," "10th at the international tournament in 2024" —
+  not "impactful," "robust," "scalable," "powerful."
 - **Date every shipped artifact.** A reader should be able to tell *when*
   from the copy or the adjacent status note. Velocity is a signal; undated
   work throws it away.
@@ -100,22 +100,8 @@ stated as a fact, not a boast.
 `tags` = the stack, named (no logos-without-labels, no skill bars).
 `statusNote` = traction or state, **with a date**.
 
-Good (from the live site):
-
-> **UVA Dine** — "AI dietitian for UVA dining halls. Pick a goal —
-> high-protein, low-cal, balanced — get today's best three picks."
-> notable: "Reverse-engineered the CampusDish JSON endpoint and rate-cached
-> it server-side so menus survive the lunch rush."
-> audience: "~17,000 UVA students on a meal plan" · statusNote: "Launching
-> fall 2026"
-
-That tile does all five: problem (what to eat), solution (three picks per
-goal), tech (CampusDish reverse-engineering, server cache), traction
-(addressable user base), date (fall 2026). Copy that structure.
-
 If a project has no users yet, frame it by the **addressable problem**
-("Built for ~17,000 UVA students who currently do X by hand"), never by the
-stack alone.
+("Built for [who] who currently do X by hand"), never by the stack alone.
 
 ---
 
@@ -125,11 +111,9 @@ stack alone.
 always one short clause, and it always implies *when*.
 
 - Shipped & done: `"Shipped May 2025"`, `"Best Web Hack, HackTJ 2024"`
-- Live but evolving: `"Last shipped 2026-05-13"`, `"Launching fall 2026"`
-- Pre-release: `"In beta with friends at the gym"`, `"Demo playable · Acts
-  2–5 in production"`
+- Pre-release: `"In beta with friends at the gym"`
 - Honest about scope: `"Built as a class final, kept online because the
-  problem is live"`, `"~55% to v1"`
+  problem is live"`
 
 Rules: use real dates (`YYYY-MM` or `YYYY-MM-DD` in mono contexts, or a
 plain "May 2025"). Never write "Coming soon" with no date, never ship an
@@ -162,7 +146,7 @@ Web Hack), then the one-sentence throughline that ties past to present.
 | Audience | What leads in para 1 | `Focus` / `Looking for` |
 |---|---|---|
 | **Data Science** (primary) | "deployed AI and data products — not notebooks"; modeling story; able to *explain why it works* | Deployed AI/data products · Data Science internships, 2026 |
-| **SWE internship** (backup) | architecture and engineering choices (browser-side frame extraction, MV3 loop, server rate-cache) | Full-stack products, shipped · SWE internships, 2026 |
+| **SWE internship** (backup) | architecture and engineering choices | Full-stack products, shipped · SWE internships, 2026 |
 | **UVA DS admissions** (tertiary) | same DS block — admissions readers dig deeper, so the case-study pages carry the depth; the About stays the DS variant | (use the DS block) |
 
 DS reviewers spend ~3 minutes and reward end-to-end deployed products and
@@ -202,13 +186,6 @@ engineering decision instead of the model.
 - Before: `Outside code → Climbing · Cooking` — fabricated and off-brief.
 - After: `Track record → HackTJ '24 Best Web Hack · Botball 10th intl` —
   real, dated, work-relevant.
-
-**Generic project line (illustrative)**
-- Before: "A cutting-edge, robust app leveraging AI to revolutionize how
-  students eat." — five banned words, zero facts.
-- After: "AI dietitian for UVA dining halls… Reverse-engineered the
-  CampusDish JSON endpoint and rate-cached it server-side so menus survive
-  the lunch rush." — one concrete mechanism beats five adjectives.
 
 ---
 
